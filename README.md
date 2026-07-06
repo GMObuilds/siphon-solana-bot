@@ -1,6 +1,14 @@
-# 💧 SIPHON — Autonomous Solana Trading Telegram Bot
+# 💧 SIPHON — Autonomous Solana Trading Bot
 
 > The fastest Solana insider bot. Snipe, copy trade, scan tokens, and find OGs — all from Telegram.
+
+---
+
+## 🚀 Get Started
+
+**[Start SIPHON on Telegram →](https://t.me/SiphonSolBot)**
+
+No setup. No downloads. Just open the bot and your personal Solana wallet is generated instantly.
 
 ---
 
@@ -8,9 +16,9 @@
 
 | Feature | Command | Description |
 |---|---|---|
-| 👛 Auto Wallet | `/start` | Generates a unique Solana wallet for every user on first launch |
+| 👛 Auto Wallet | `/start` | Generates a unique Solana wallet for you instantly |
 | 💰 Balance | `/balance` | SOL + all token holdings + per-token P&L |
-| 🔍 Scanner | `/scan [CA]` | Live token analysis — price, MC, liquidity, volume, holders, score |
+| 🔍 Scanner | `/scan [CA]` | Live token analysis — price, MC, liquidity, volume, holders, SIPHON score |
 | 🎯 Sniper | `/snipename` `/snipeticker` `/snipewallet` | Auto-buy by name, ticker, or copy a wallet |
 | 🤖 AI Sniper | `/aisnipe` | Agent autonomously picks & trades pump.fun launches |
 | 👥 Shadow | `/shadow [wallet]` | Copy-trade any Solana wallet in real-time |
@@ -27,51 +35,7 @@
 
 ---
 
-## 🚀 Quick Setup
-
-### 1. Clone & install
-```bash
-git clone https://github.com/GMObuilds/siphon-solana-bot.git
-cd siphon-solana-bot
-npm install
-```
-
-### 2. Configure
-```bash
-cp .env.example .env
-nano .env
-```
-Add your:
-- `BOT_TOKEN` — from [@BotFather](https://t.me/BotFather) on Telegram
-- `HELIUS_API_KEY` — free at [helius.dev](https://helius.dev) (optional but recommended for faster RPC)
-
-### 3. Run
-```bash
-npm start
-```
-
----
-
-## 🖥️ VPS Deployment (Ubuntu)
-
-```bash
-# Clone on your VPS
-git clone https://github.com/GMObuilds/siphon-solana-bot.git
-cd siphon-solana-bot
-npm install
-cp .env.example .env
-nano .env  # add your BOT_TOKEN
-
-# Run with PM2 (auto-restart on crash)
-npm install -g pm2
-pm2 start bot.js --name siphon
-pm2 save
-pm2 startup
-```
-
----
-
-## 📋 Full Command Reference
+## 📋 Command Reference
 
 ### 👛 Wallet
 | Command | Description |
@@ -139,33 +103,6 @@ pm2 startup
 
 **1% of trade gains** automatically flows to the SIPHON treasury:
 `5txmTUYNHnwss5V6AsemgCH3CAQQMRxvcfPGN1ho2ZwB`
-
----
-
-## 🔧 Wiring Real Swaps (Jupiter)
-
-The bot currently **simulates** trades. To wire real Jupiter V6 swaps:
-
-```bash
-npm install @jup-ag/api
-```
-
-In `bot.js`, find `executeTrade()` and replace the simulation block with:
-```js
-// GET https://quote-api.jup.ag/v6/quote
-// POST https://quote-api.jup.ag/v6/swap
-// Sign with user's secretKey → send transaction
-```
-
----
-
-## 📦 Tech Stack
-
-- **Telegraf** — Telegram bot framework
-- **@solana/web3.js** — Solana wallet generation & RPC
-- **bs58** — Keypair encoding
-- **Axios** — API calls (pump.fun, DexScreener, Helius)
-- **dotenv** — Environment config
 
 ---
 
