@@ -1,0 +1,17 @@
+{
+  "name": "siphon-solana-bot",
+  "version": "1.0.0",
+  "description": "💧 SIPHON — Autonomous Solana trading Telegram bot",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "dev": "nodemon bot.js"
+  },
+  "dependencies": {
+    "telegraf": "^4.16.3",
+    "axios": "^1.6.0",
+    "@solana/web3.js": "^1.91.0",
+    "bs58": "^5.0.0",
+    "dotenv": "^16.0.0"
+  }
+}
